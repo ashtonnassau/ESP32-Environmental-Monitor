@@ -2,7 +2,6 @@
 # Wiring: SDA to GPIO21, SCL to GPIO22, 3V3 and GND to the power rails
 # Reads the sensor's registers directly over I2C (no driver library) and converts the raw reading to degrees
 # C using the formulas in the Bosch datasheet for the BME280.
-import machine
 import time
 from machine import Pin, I2C
 # I2C bus 1 on the pins wired to the sensor. 400 kHz is I2C fast mode
@@ -138,10 +137,7 @@ try:
             H = var_H
 
         # Displays temperature and pressure readings every 2 seconds
-        print(f"Temperature: {T:.2f} C")
-        print(f"Humidity: {H:.2f}% rH")
-        print(f"Pressure: {P/100:.2f} hPa")
-        print("\n\n")
+        print(f"{T:.2f},{H:.2f},{P/100:.2f}")
         time.sleep(2)
 except KeyboardInterrupt:
     # Ctrl+C ends the loop quietly
